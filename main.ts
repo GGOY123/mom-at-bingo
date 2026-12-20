@@ -18,17 +18,21 @@ const momText =
   "I shared my location so you'd see I'm at church, not " +
   "bingo. It says bingo. How do I fix";
 
-const MIN_CHARS = 1;
-const MAX_CHARS = 120;
+const GATE_MIN_CHARS = 1;
+const GATE_MAX_CHARS = 120;
+
+function countChars(line: string): number {
+  return [...line].length;
+}
 
 function assertValidLine(line: string): void {
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error("entry must be a single text");
   }
-  const chars = [...line].length;
-  if (chars < MIN_CHARS || chars > MAX_CHARS) {
+  const chars = countChars(line);
+  if (chars < GATE_MIN_CHARS || chars > GATE_MAX_CHARS) {
     throw new Error(
-      `entry length ${chars} outside ${MIN_CHARS}-${MAX_CHARS} chars`,
+      `entry length ${chars} outside ${GATE_MIN_CHARS}-${GATE_MAX_CHARS} chars`,
     );
   }
   if (line.trim() !== line) {
